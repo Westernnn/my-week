@@ -37,7 +37,7 @@ Write down what you see at each ✅. If something is different, stop and report 
 ## 1. First sign-in moves a device-only schedule into the account (PC)
 1. On the PC, tap **Use without an account** → OK.
 2. On the welcome screen tap **Use the template**, then **Add my schedule**.
-3. In **Week**, edit any block so the schedule is recognisably yours (for example rename Monday's first block to "TEST A").
+3. In **Week**, open **Schedule and account → Edit as text** and make the schedule recognisably yours (for example rename Monday's first block to "TEST A").
 4. In the account box tap **Sign in to sync** → **Create an account** → `yourname+test1@gmail.com` and a password.
 5. ✅ You are signed in right away (no "check your email"), the "TEST A" block is still there, and the account box
    says "Signed in as …" and "✓ Synced with your account".
@@ -63,7 +63,7 @@ Write down what you see at each ✅. If something is different, stop and report 
 (Opening the app while offline is not tested here: that needs HTTPS, which the test copy over Wi-Fi doesn't have.)
 
 ## 5. Change password (iPhone)
-1. **Week → Change password**. Type two different passwords. ✅ "The two passwords are different".
+1. **Week → Schedule and account → Change password**. Type two different passwords. ✅ "The two passwords are different".
 2. Type the same new password twice → **Save**. ✅ "Password changed…" under the account.
 3. **Sign out**, then sign in with the **old** password. ✅ "Wrong email or password."
 4. Sign in with the **new** password. ✅ Signed in, schedule still there.

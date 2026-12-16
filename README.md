@@ -1,6 +1,7 @@
 # My week
 
-A small personal weekly schedule app: a live "Now" screen with a route map, and a Week view you can edit.
+A small personal weekly schedule app: a live "Now" screen with a countdown, a timeline you can
+drag and a route map, and a Week view that shows where your hours go.
 It runs in the browser and can be added to a phone's home screen.
 
 ## Accounts and sync
@@ -16,7 +17,7 @@ The app contains no schedule. On first open it shows a start screen where you pa
 assistant, describe your week, and paste its answer back. The format itself is in `src/format.ts`.
 
 Later you can change your schedule with
-**Week → Edit as text**, edit single blocks, **Export** a backup file, or **Reset** to start empty again.
+**Week → Schedule and account**: **Edit as text**, **Add block**, **Export** a backup file, or **Reset** to start empty again.
 
 On iPhone: add the site to the Home Screen first and paste your schedule inside the home-screen app,
 because Safari and home-screen apps keep separate storage.

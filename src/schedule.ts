@@ -10,7 +10,7 @@ export type PlaceKey = 'H' | 'W' | 'B' | 'F';
 export type DayKey = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
 export type Block = [start: string, end: string, cat: CatKey, label: string, loc: string];
 export interface Place { name: string; address: string; lat: number; lng: number }
-export interface Category { name: string; bg: string; fg: string; bgDark: string; fgDark: string }
+export interface Category { name: string }
 
 /** Time zone used for "now". Defaults to the device's; a schedule file can set its own ("timezone": "Asia/Tashkent"). */
 export const settings = { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' };
@@ -23,14 +23,15 @@ export const places: Record<PlaceKey, Place> = {
   F: { name: 'Family / other', address: '', lat: 41.3111, lng: 69.2797 },
 };
 
+// The colours are in views.css (--cat-c, --cat-c-bg, ...).
 export const categories: Record<CatKey, Category> = {
-  c: { name: 'Class / work', bg: '#E6F1FB', fg: '#0C447C', bgDark: '#0C447C', fgDark: '#B5D4F4' },
-  s: { name: 'Study / tasks', bg: '#EEEDFE', fg: '#3C3489', bgDark: '#3C3489', fgDark: '#CECBF6' },
-  g: { name: 'Gym / sport', bg: '#E1F5EE', fg: '#085041', bgDark: '#085041', fgDark: '#9FE1CB' },
-  fa: { name: 'Family', bg: '#FBEAF0', fg: '#72243E', bgDark: '#72243E', fgDark: '#F4C0D1' },
-  f: { name: 'Free', bg: '#EAF3DE', fg: '#27500A', bgDark: '#27500A', fgDark: '#C0DD97' },
-  r: { name: 'Meals / routine', bg: '#F1EFE8', fg: '#5F5E5A', bgDark: '#2C2C2A', fgDark: '#B4B2A9' },
-  t: { name: 'Travel', bg: '#FFFFFF', fg: '#888780', bgDark: '#1f1f1e', fgDark: '#888780' },
+  c: { name: 'Class / work' },
+  s: { name: 'Study / tasks' },
+  g: { name: 'Gym / sport' },
+  fa: { name: 'Family' },
+  f: { name: 'Free' },
+  r: { name: 'Meals / routine' },
+  t: { name: 'Travel' },
 };
 
 export const days: Record<DayKey, Block[]> = {
