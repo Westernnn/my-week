@@ -1,9 +1,18 @@
 // Sign-in screen: sign in, create an account, or use the app without an account.
 // There is no "forgot password" email: the app owner resets passwords in Supabase (see CLAUDE.md).
 import { signIn, signUp, signupsClosed, useWithoutAccount } from './cloud';
+import { $, clock, hm, tint, DAY, DAY_NAMES } from './util';
 
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 type View = 'signin' | 'signup';
+
+/** The header: today's date and time, and a ring with what is left of the day. Its colour follows the time of day. */
+function drawDay() {
+  const { day, min } = clock(), left = DAY - Math.floor(min);
+  tint($('auth'), min < 360 || min >= 1320 ? 'z' : min < 720 ? 'f' : min < 1080 ? 'c' : 's');
+  $('aDay').textContent = `${DAY_NAMES[day]}, ${hm(min)}`;
+  $('aLeft').textContent = left >= 60 ? `${Math.floor(left / 60)}h ${String(left % 60).padStart(2, '0')}` : `${left} min`;
+  $('aRing').style.strokeDasharray = `${(left / DAY) * 100} 200`;
+}
 
 export function showAuth(start: View = 'signin') {
   const email = $<HTMLInputElement>('aEmail'), pass = $<HTMLInputElement>('aPass');
@@ -16,15 +25,12 @@ export function showAuth(start: View = 'signin') {
   function show(v: View) {
     view = v;
     say('');
-    const copy: Record<View, [string, string, string, string]> = {
-      signin: ['Sign in', 'Sign in to keep your schedule in sync on all your devices.', 'Sign in', 'Create an account'],
-      signup: ['Create an account', "Type your email and a password (at least 6 characters). You'll be signed in right away. Check your email for typos: you'll need it to sign in on other devices.", 'Create account', 'I already have an account'],
-    };
-    const [title, intro, btn, sw] = copy[v];
-    $('aTitle').textContent = title;
-    $('aIntro').textContent = intro;
-    submit.textContent = btn;
-    $('aSwitch').textContent = sw;
+    $('aIntro').textContent = v === 'signin'
+      ? 'Your schedule stays in sync on all your devices.'
+      : "Use at least 6 characters for the password. You'll be signed in right away. Check your email for typos: you'll need it on your other devices.";
+    submit.textContent = v === 'signin' ? 'Sign in' : 'Create account';
+    $('aTabIn').setAttribute('aria-pressed', String(v === 'signin'));
+    $('aTabUp').setAttribute('aria-pressed', String(v === 'signup'));
     $('aForgot').hidden = v !== 'signin';
     pass.autocomplete = v === 'signin' ? 'current-password' : 'new-password';
     // Sign-ups closed: replace the form with a big notice
@@ -39,7 +45,14 @@ export function showAuth(start: View = 'signin') {
     if (view === 'signup') show('signup');
   });
 
-  $('aSwitch').onclick = () => show(view === 'signin' ? 'signup' : 'signin');
+  $('aTabIn').onclick = () => show('signin');
+  $('aTabUp').onclick = () => show('signup');
+  const reveal = (on: boolean) => {
+    pass.type = on ? 'text' : 'password';
+    $('aShow').textContent = on ? 'Hide' : 'Show';
+    $('aShow').setAttribute('aria-pressed', String(on));
+  };
+  $('aShow').onclick = () => { reveal(pass.type === 'password'); pass.focus(); };
   $('aLocal').onclick = () => {
     if (!confirm('Use the app without an account? Your schedule will only be saved on this device. You can sign in later from the Week tab.')) return;
     useWithoutAccount();
@@ -53,6 +66,7 @@ export function showAuth(start: View = 'signin') {
     if (!/^\S+@\S+\.\S+$/.test(e)) return say('Enter a valid email address.');
     if (p.length < 6) return say('The password must be at least 6 characters.');
 
+    reveal(false); // so password managers recognise the field
     submit.disabled = true;
     say('One moment…', true);
     try {
@@ -70,5 +84,7 @@ export function showAuth(start: View = 'signin') {
     }
   };
 
+  drawDay();
+  setInterval(drawDay, 10_000);
   show(start);
 }

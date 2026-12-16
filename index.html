@@ -27,27 +27,35 @@
 
 <!-- SIGN IN: shown when not signed in (and not using the app without an account) -->
 <section id="auth">
-  <div class="card">
-    <h2 id="aTitle">Sign in</h2>
-    <p class="k" id="aIntro">Sign in to keep your schedule in sync on all your devices.</p>
+  <div class="hero" id="aHero">
+    <div><p class="kind" id="aDay"></p><h1 class="act">My week</h1><p>See what's on now, what's next and how to get there.</p></div>
+    <div class="ring">
+      <svg width="124" height="124" aria-hidden="true"><circle class="track" cx="62" cy="62" r="55"/><circle class="fill" id="aRing" cx="62" cy="62" r="55" pathLength="100"/></svg>
+      <div><b id="aLeft"></b><span>left today</span></div>
+    </div>
+  </div>
+  <div class="authcard">
+    <div class="switch" role="group" aria-label="Sign in or create an account">
+      <button type="button" id="aTabIn">Sign in</button>
+      <button type="button" id="aTabUp">Create account</button>
+    </div>
     <form id="aForm" novalidate>
+      <p id="aIntro"></p>
       <div id="aClosed" class="closed" role="status" hidden>
         <p class="big">New accounts are closed</p>
         <p>This app is private, so you can't sign up right now.</p>
-        <p>Already have an account? Tap <b>I already have an account</b>.<br>Need one? Ask the app owner.</p>
+        <p>Already have an account? Tap <b>Sign in</b> above.<br>Need one? Ask the app owner.</p>
       </div>
-      <label id="aEmailRow">Email <input type="email" id="aEmail" autocomplete="username" autocapitalize="off" inputmode="email"></label>
-      <label id="aPassRow">Password <input type="password" id="aPass" autocomplete="current-password" minlength="6"></label>
+      <div class="field" id="aEmailRow"><label for="aEmail">Email</label><input type="email" id="aEmail" autocomplete="username" autocapitalize="off" inputmode="email"></div>
+      <div class="field" id="aPassRow"><label for="aPass">Password</label><input type="password" id="aPass" autocomplete="current-password" minlength="6"><button type="button" id="aShow" aria-label="Show password" aria-pressed="false">Show</button></div>
       <p id="aMsg" role="alert"></p>
-      <div class="row">
-        <button class="primary" type="submit" id="aSubmit">Sign in</button>
-        <button type="button" id="aSwitch">Create an account</button>
-      </div>
-      <p class="k" id="aForgot">Forgot your password? Ask the app owner to reset it.</p>
-      <div class="row links">
-        <button type="button" class="link" id="aLocal">Use without an account</button>
-      </div>
+      <button type="submit" id="aSubmit">Sign in</button>
+      <p id="aForgot">Forgot your password? Ask the app owner to reset it.</p>
     </form>
+    <div class="local">
+      <button type="button" id="aLocal">Use without an account</button>
+      <p>Your schedule stays on this device only.</p>
+    </div>
   </div>
 </section>
 

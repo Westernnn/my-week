@@ -1,14 +1,4 @@
-/* The Now and Week screens. Colours of the activity types: --cat-X for text and lines, --cat-X-bg for areas. */
-:root{
-  --cat-c:#185FA5;--cat-s:#584CC0;--cat-g:#0B7A5B;--cat-fa:#AD3763;--cat-f:#4C7A16;--cat-r:#746E5F;--cat-t:#33526E;--cat-z:#4A4D78;
-  --cat-c-bg:#DCEBFA;--cat-s-bg:#E7E5FD;--cat-g-bg:#D5F1E6;--cat-fa-bg:#FADFE9;--cat-f-bg:#E1EFCC;--cat-r-bg:#EBE7DB;--cat-t-bg:#DBE5ED;--cat-z-bg:#E2E3F0;
-  --line:#e2dfd5;--now:#C9362C;
-}
-@media (prefers-color-scheme:dark){:root{
-  --cat-c:#8CC0F2;--cat-s:#B5AEF8;--cat-g:#72D3B3;--cat-fa:#F09DBB;--cat-f:#AFD47C;--cat-r:#C9C3B3;--cat-t:#A5C4DE;--cat-z:#B7BAE4;
-  --cat-c-bg:#143A5E;--cat-s-bg:#322C6B;--cat-g-bg:#0C4636;--cat-fa-bg:#5C2039;--cat-f-bg:#2F4A12;--cat-r-bg:#3D3A33;--cat-t-bg:#2A3D4E;--cat-z-bg:#2E3052;
-  --line:#403e3a;--now:#FF7A6E;
-}}
+/* The Now and Week screens. */
 .ready main{max-width:1100px}
 .ready .sub{display:none}
 .ready h1{margin-bottom:12px}
@@ -24,19 +14,7 @@
 .days .today::after{content:'';position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
 
 .layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.hero{background:var(--kb);border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:14px;align-items:center;min-height:164px;transition:background-color .35s}
-.kind{color:var(--k);font-size:14px;font-weight:600}
-.act{font-size:25px;line-height:1.15;font-weight:680;letter-spacing:-.015em;margin:4px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
 #where,#range{font-size:14px;overflow-wrap:anywhere}
-.ring{position:relative;width:124px;height:124px}
-.ring svg{display:block;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke:var(--k);stroke-width:9}
-.ring .track{opacity:.18}
-.ring .fill{stroke-linecap:round;transition:stroke .35s}
-.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring b{font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.ring span{font-size:12px}
-
 /* ---------- Now: timeline ---------- */
 .time{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 0 12px;overflow:hidden}
 .timehead{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 16px;min-height:44px}
@@ -62,9 +40,6 @@
 .mapcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .maphead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 16px;min-height:60px}
 .maphead h2{font-size:16px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
-.switch{display:flex;flex:none;background:var(--bg);border-radius:22px;padding:2px}
-.switch button{min-height:40px;padding:0 12px;border-radius:20px;font-size:13px;color:var(--muted)}
-.switch [aria-pressed=true]{background:var(--kb);color:var(--k);font-weight:650}
 #map{height:300px;background:var(--soft);z-index:0}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 16px 14px;gap:10px}
 .facts b{display:block;font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
