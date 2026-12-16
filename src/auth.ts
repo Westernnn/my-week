@@ -1,18 +1,9 @@
 // Sign-in screen: sign in, create an account, or use the app without an account.
 // There is no "forgot password" email: the app owner resets passwords in Supabase (see CLAUDE.md).
 import { signIn, signUp, signupsClosed, useWithoutAccount } from './cloud';
-import { $, clock, hm, tint, DAY, DAY_NAMES } from './util';
+import { $ } from './util';
 
 type View = 'signin' | 'signup';
-
-/** The header: today's date and time, and a ring with what is left of the day. Its colour follows the time of day. */
-function drawDay() {
-  const { day, min } = clock(), left = DAY - Math.floor(min);
-  tint($('auth'), min < 360 || min >= 1320 ? 'z' : min < 720 ? 'f' : min < 1080 ? 'c' : 's');
-  $('aDay').textContent = `${DAY_NAMES[day]}, ${hm(min)}`;
-  $('aLeft').textContent = left >= 60 ? `${Math.floor(left / 60)}h ${String(left % 60).padStart(2, '0')}` : `${left} min`;
-  $('aRing').style.strokeDasharray = `${(left / DAY) * 100} 200`;
-}
 
 export function showAuth(start: View = 'signin') {
   const email = $<HTMLInputElement>('aEmail'), pass = $<HTMLInputElement>('aPass');
@@ -84,7 +75,5 @@ export function showAuth(start: View = 'signin') {
     }
   };
 
-  drawDay();
-  setInterval(drawDay, 10_000);
   show(start);
 }

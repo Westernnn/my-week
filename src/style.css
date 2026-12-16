@@ -52,12 +52,11 @@ button.primary:hover{background:var(--accent);filter:brightness(1.1)}
 #auth{display:none}
 .signin #auth{display:block}
 .signin .tabs,.signin #view-now,.signin #view-week,.signin #welcome{display:none!important}
-.signin header{display:none}
-#auth{max-width:440px;margin:0 auto}
+.signin header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#auth{--k:var(--cat-c);--kb:var(--cat-c-bg);max-width:440px;margin:0 auto}
 #auth p{margin:0}
-#auth .hero p:last-child{font-size:14px}
 #auth :focus-visible{outline:2px solid var(--k);outline-offset:2px}
-.authcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 18px 18px;margin-top:12px}
+.authcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 18px 18px}
 .authcard .switch{margin:0 -6px 16px}
 .authcard .switch button{flex:1;min-height:44px;font-size:15px}
 #aIntro{font-size:14px;color:var(--muted)}
@@ -127,7 +126,7 @@ dialog{max-height:calc(100dvh - 24px);overflow:auto}
   .tab.on{background:var(--accentBg);color:var(--accent);box-shadow:none}
 }
 
-/* Parts shared by the login and Now screens */
+/* Now screen: current block and countdown ring; the switch is used on the login screen too */
 .hero{background:var(--kb);border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:14px;align-items:center;min-height:164px;transition:background-color .35s}
 .kind{color:var(--k);font-size:14px;font-weight:600}
 .act{font-size:25px;line-height:1.15;font-weight:680;letter-spacing:-.015em;margin:4px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
@@ -145,9 +144,6 @@ dialog{max-height:calc(100dvh - 24px);overflow:auto}
 .switch [aria-pressed=true]{background:var(--kb);color:var(--k);font-weight:650}
 :where(.switch) button{border:0}
 @media (min-width:760px){
-  .signin main{max-width:960px;min-height:100dvh;display:grid;align-content:center}
-  .signin #auth{max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  #auth .hero{padding:30px;align-content:center}
-  #auth .hero .act{font-size:40px}
-  .authcard{margin:0}
+  .signin main{min-height:100dvh;display:grid;align-content:center}
+  .signin #auth{width:100%}
 }
